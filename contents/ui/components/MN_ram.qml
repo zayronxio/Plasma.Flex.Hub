@@ -44,7 +44,7 @@ Item {
         activeSub: true
         smallMode: false
         isMaskIcon: true
-        anchorsDinamic: "top"
+        anchorsDinamic: "center"
         customMarginTop: (heightFactor - sizeIcon - marginIcons)/2
         title: i18n("Ram Usage")
         sub: Math.round(valueUsage*100) + "%"

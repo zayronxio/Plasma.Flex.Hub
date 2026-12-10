@@ -66,7 +66,7 @@ Item {
 
     property bool sideBarEnabled: false
     property int defaultWidth: widthFactor*4 + spacing*5
-    property int widthFactor: Kirigami.Units.gridUnit * 4
+    property int widthFactor: Math.round(Kirigami.Units.gridUnit * 5.6)
     property int heightFactor: Kirigami.Units.gridUnit * 4
     property int footer_height: 32
     property var mainGridsFilled: []

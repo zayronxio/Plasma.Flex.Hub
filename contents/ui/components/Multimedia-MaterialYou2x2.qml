@@ -95,7 +95,6 @@ Item {
 
     Column {
         width:  parent.width - 20
-        height: text.implicitHeight + control.implicitHeight
         anchors.centerIn: parent
         spacing: 10
 
@@ -132,13 +131,13 @@ Item {
                 source: "media-skip-backward"
                 MouseArea {
                     anchors.fill: parent
-                    onClicked: multimedia.prev()
+                    onClicked: multimedia.prevTrack()
                 }
             }
             Kirigami.Icon {
                 width: Kirigami.Units.iconSizes.small
                 height: width
-                source: "media-playback-start"
+                source: multimedia.isPlaying ? "media-playback-pause" : "media-playback-start"
                 MouseArea {
                     anchors.fill: parent
                     onClicked: multimedia.playPause()
@@ -151,6 +150,106 @@ Item {
                 MouseArea {
                     anchors.fill: parent
                     onClicked: multimedia.nextTrack()
+                }
+            }
+        }
+
+        Item {
+            id: progressBar
+            width: parent.width - 8
+            height: 22
+            anchors.horizontalCenter: parent.horizontalCenter
+            visible: multimedia.length > 0
+
+            property bool isSeeking: false
+            property bool holdingSeek: false
+            property real seekRatio: 0
+            readonly property real liveRatio: multimedia.length > 0
+                ? Math.max(0, Math.min(1, multimedia.position / multimedia.length))
+                : 0
+            readonly property real displayRatio: (isSeeking || holdingSeek) ? seekRatio : liveRatio
+
+            Timer {
+                id: holdTimer
+                interval: 350
+                repeat: false
+                onTriggered: progressBar.holdingSeek = false
+            }
+
+            Connections {
+                target: multimedia
+                function onPositionChanged() {
+                    if (progressBar.holdingSeek) {
+                        holdTimer.stop()
+                        progressBar.holdingSeek = false
+                    }
+                }
+            }
+
+            Rectangle {
+                id: track
+                anchors.verticalCenter: parent.verticalCenter
+                width: parent.width
+                height: 4
+                radius: 2
+                color: Qt.rgba(1, 1, 1, 0.3)
+
+                Rectangle {
+                    width: progressBar.displayRatio * parent.width
+                    height: parent.height
+                    radius: 2
+                    color: Qt.rgba(1, 1, 1, 0.92)
+                }
+            }
+
+            Rectangle {
+                id: handle
+                width: seekArea.pressed || seekArea.containsMouse ? 12 : 8
+                height: width
+                radius: width / 2
+                color: "#ffffff"
+                visible: multimedia.canSeek
+                anchors.verticalCenter: parent.verticalCenter
+                x: Math.max(0, Math.min(parent.width - width, progressBar.displayRatio * parent.width - width / 2))
+
+                Behavior on width {
+                    NumberAnimation { duration: 100 }
+                }
+            }
+
+            MouseArea {
+                id: seekArea
+                anchors.fill: parent
+                enabled: multimedia.canSeek && multimedia.length > 0
+                hoverEnabled: true
+                preventStealing: true
+                cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
+
+                function ratioFor(mx) {
+                    return Math.max(0, Math.min(1, mx / width))
+                }
+
+                onPressed: (mouse) => {
+                    holdTimer.stop()
+                    progressBar.holdingSeek = false
+                    progressBar.isSeeking = true
+                    progressBar.seekRatio = ratioFor(mouse.x)
+                }
+                onPositionChanged: (mouse) => {
+                    if (pressed) {
+                        progressBar.seekRatio = ratioFor(mouse.x)
+                    }
+                }
+                onReleased: (mouse) => {
+                    const r = ratioFor(mouse.x)
+                    progressBar.seekRatio = r
+                    progressBar.holdingSeek = true
+                    progressBar.isSeeking = false
+                    multimedia.setPosition(Math.round(r * multimedia.length))
+                    holdTimer.restart()
+                }
+                onCanceled: {
+                    progressBar.isSeeking = false
                 }
             }
         }

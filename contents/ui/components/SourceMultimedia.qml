@@ -10,6 +10,9 @@ Item {
     readonly property string artistName: mpris2Model.currentPlayer?.artist
     readonly property int playbackStatus: mpris2Model.currentPlayer?.playbackStatus ?? 0
     readonly property bool isPlaying: playbackStatus === Mpris.PlaybackStatus.Playing
+    readonly property double length: mpris2Model.currentPlayer?.length ?? 0
+    readonly property double position: mpris2Model.currentPlayer?.position ?? 0
+    readonly property bool canSeek: mpris2Model.currentPlayer?.canSeek ?? false
 
     property bool coverByNetwork: Plasmoid.configuration.coverByNetwork
     property bool coverMprisIsImage: false
@@ -44,6 +47,25 @@ Item {
     }
     function prevTrack() {
         mpris2Model.currentPlayer.Previous();
+    }
+    function updatePosition() {
+        if (mpris2Model.currentPlayer) {
+            mpris2Model.currentPlayer.updatePosition();
+        }
+    }
+    function setPosition(pos) {
+        if (mpris2Model.currentPlayer && canSeek) {
+            mpris2Model.currentPlayer.position = Math.round(pos);
+        }
+    }
+
+    Timer {
+        id: positionTimer
+        interval: 1000
+        running: isPlaying && visible
+        repeat: true
+        triggeredOnStart: true
+        onTriggered: updatePosition()
     }
 
     onCoverByNetworkChanged: {
