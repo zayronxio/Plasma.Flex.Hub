@@ -10,7 +10,7 @@ Item {
         activeSub: true
         smallMode: false
         isMaskIcon: true
-        anchorsDinamic: "bottom"
+        anchorsDinamic: "center"
         customMarginBottom: ((heightFactor - sizeIcon - marginIcons)/2) + spacing/2
         title: i18n("Settings")
         sub: i18n("System Settings")

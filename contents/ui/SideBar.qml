@@ -10,7 +10,7 @@ Item {
     property int max_x: 0
     property int max_y: 0
     property int lastRow: 2
-    property int widthFactor: Kirigami.Units.gridUnit * 4
+    property int widthFactor: Math.round(Kirigami.Units.gridUnit * 5.6)
     property int heightFactor: Kirigami.Units.gridUnit * 4
     property int spacing: Kirigami.Units.gridUnit/2
     property int ajustWidthX: width + 10

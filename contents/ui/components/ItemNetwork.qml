@@ -11,7 +11,7 @@ Item {
          activeSub: true
          smallMode: false
          isMaskIcon: true
-         anchorsDinamic: "top"
+         anchorsDinamic: "center"
          customMarginTop: (heightFactor - sizeIcon - marginIcons)/2
          title: textConstants.network
          sub: network.textConnetion

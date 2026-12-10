@@ -50,7 +50,7 @@ Item {
             height: bubbleDiameter //activeTitle && smallMode ? parent.height : parent.height/2
             spacing: 5
             anchors.verticalCenter: anchorsDinamic === "center" ? parent.verticalCenter : undefined
-            anchors.top: parent.top //anchorsDinamic === "top" ? parent.top : undefined
+            anchors.top: anchorsDinamic === "top" ? parent.top : undefined
             anchors.topMargin: anchorsDinamic === "top" ? customMarginTop : undefined
             anchors.bottomMargin: anchorsDinamic === "bottom" ? customMarginBottom : undefined
             anchors.bottom: anchorsDinamic === "bottom" ? parent.bottom : undefined

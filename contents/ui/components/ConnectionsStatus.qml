@@ -8,8 +8,9 @@ Item {
         width: parent.width
         height: parent.height
         Column {
-            width: parent.width
-            height: parent.height
+            anchors.fill: parent
+            anchors.topMargin: 6
+            anchors.bottomMargin: 6
             ItemNetwork {
                 //id: itemNetwork
                 width: parent.width
